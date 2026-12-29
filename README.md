@@ -70,7 +70,7 @@ PDVRDT_BUILD_MODE=sanitize PDVRDT_OUTPUT=pdvrdt-san ./compile_pdvrdt.sh
 
 ## Usage
 
-```console
+```text
 $ pdvrdt
 
 Usage: pdvrdt conceal [-m|-r] <cover_image> <secret_file>
@@ -85,7 +85,7 @@ Use `conceal` to embed a file, `recover` to extract it and `capsize` to measure 
 
 The CLI writes output in the current directory. Recovery uses the embedded filename if available and never overwrites an existing entry. If the name is taken, the CLI tries `_1`, `_2` and so on before the extension. In this example the original file is still present. Your output image name and KEY will differ.
 
-```console
+```text
 $ pdvrdt conceal your_cover_image.png your_secret_file.doc
 
 Cover image: your_cover_image.png (1.1MiB).
@@ -187,7 +187,7 @@ The Mastodon check uses a total pixel count. Both 3840 × 2160 and 4000 × 2000 
 
 Run `capsize` to validate the cover and measure its Reddit carrier capacity without saving an image. Example output is abbreviated.
 
-```console
+```text
 $ pdvrdt capsize basic_img_large_dims.png
 
 Cover image: basic_img_large_dims.png (5.3MiB).
@@ -207,7 +207,7 @@ The first figure is the total encrypted capacity. For a single encryption frame,
 
 Use `-m` for the dedicated Mastodon profile mode. Use `-r` for Reddit’s pixel carrier, which can also work on Mastodon within the [report thresholds](#compatible-platforms).
 
-```console
+```text
 $ pdvrdt conceal -m my_image.png hidden.doc
 $ pdvrdt conceal -r my_image.png hidden.doc
 ```
@@ -281,7 +281,7 @@ Compacting decoded RGBA pixels to RGB in place left peak memory unchanged becaus
 
 Run the following from the `src` directory. Each command takes the binary to exercise.
 
-```console
+```text
 $ bash tests/run_golden_tests.sh --bin ./pdvrdt              # recover pre-built images with known KEYs; refuse pre-6.0 images
 $ bash tests/run_roundtrip_tests.sh --bin ./pdvrdt           # fresh conceal/recover round-trips
 $ bash tests/run_safety_regression_tests.sh --bin ./pdvrdt   # negative-path and boundary checks
@@ -296,7 +296,7 @@ $ python3 tests/run_payload_privacy_tests.py --bin ./pdvrdt     # nothing about 
 
 The next four commands take no `--bin` argument. The first three build their own test binaries. The last checks the build scripts.
 
-```console
+```text
 $ bash tests/run_key_codec_tests.sh          # recovery KEY format: display, parsing, check characters
 $ bash tests/run_carrier_kdf_tests.sh        # carrier key derivation, permutation, header checks
 $ bash tests/run_png_decode_limit_tests.sh   # PNG decode bounds and zlib adapter limits
