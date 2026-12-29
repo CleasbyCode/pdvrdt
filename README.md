@@ -42,19 +42,18 @@ These recordings show earlier releases. Follow the [version 6.0 instructions](#u
 
 Building requires **CMake 3.20 or newer**, `flock` from **util-linux**, and either **Ninja** (preferred) or **Make**. The compiler must be **GCC 14 or newer**, or **Clang 18 or newer** paired with **libstdc++ 14 or newer** (for C++23 features such as `std::format`, `std::print`, `std::views::zip` and `std::move_only_function`). The native libraries required are **libsodium**, **zlib** and **libdeflate** (1.8 or newer). LodePNG is vendored in `src/lodepng`, so it needs no separate package.
 
-```console
-$ sudo apt update
-$ sudo apt install git g++ cmake ninja-build util-linux libsodium-dev zlib1g-dev libdeflate-dev
+```sh
+sudo apt update
+sudo apt install git g++ cmake ninja-build util-linux libsodium-dev zlib1g-dev libdeflate-dev
 
-$ g++ --version   # confirm the reported version is 14 or newer
+g++ --version   # confirm the reported version is 14 or newer
 
-$ git clone https://github.com/CleasbyCode/pdvrdt.git
-$ cd pdvrdt/src
+git clone https://github.com/CleasbyCode/pdvrdt.git
+cd pdvrdt/src
 
-$ chmod +x compile_pdvrdt.sh
-$ ./compile_pdvrdt.sh
+bash ./compile_pdvrdt.sh
 
-$ sudo install -m 0755 pdvrdt /usr/local/bin/pdvrdt
+sudo cp pdvrdt /usr/bin
 ```
 
 The build is tuned for the CPU of the machine that compiles it (`-march=native`), so the binary may fail with "Illegal instruction" on a different or older one. Compile pdvrdt on the machine that will run it.
